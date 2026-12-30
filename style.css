@@ -1,0 +1,81 @@
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:white;font:15px Arial,sans-serif}
+button,a{color:inherit;background:none;font:inherit;border:0;padding:0;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:5px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+main{--edge:4.3vw;position:relative;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
+#frame,#frame:after{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in;touch-action:pan-y}
+#frame:after{content:"";background:linear-gradient(#0009,transparent 23%,transparent 52%,#000b 95%)}
+#photo{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+header,footer,nav,.name,nav button,.camera,.controls,#strip,.count,.circle{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between}
+header{top:4vh}
+.name{font-size:23px;letter-spacing:-1px;font-weight:600;gap:12px}
+.name svg{width:36px;height:36px}
+nav{gap:34px}
+nav button{gap:9px;height:44px}
+#browse svg{fill:currentColor;stroke:none;width:18px}
+#expand{padding-left:30px;position:relative}
+#expand:before{content:"";height:19px;width:1px;background:#fff6;position:absolute;left:0}
+footer{bottom:6vh;align-items:end}
+.count{gap:14px;color:#fffc;font-size:13px;letter-spacing:1.4px}
+#number{color:white}
+i{width:62px;height:1px;background:#fff8}
+h1,h2{font:normal clamp(56px,5.8vw,112px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.052em;margin:16px 0 20px}
+.camera{font-size:14px;color:#fffe;gap:10px}
+.camera svg{width:19px}
+#settings{border-left:1px solid #fff6;padding-left:15px;margin-left:5px;white-space:pre}
+.controls{gap:1.7vw}
+.circle{justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #fff8;font:28px Arial;transition:background .2s}
+.circle:hover{background:#ffffff30}
+#strip{gap:.67vw}
+#strip button{width:3.85vw;height:5vw;max-width:85px;max-height:110px;opacity:.72;border-radius:4px;transition:opacity .2s}
+#strip button:hover,nav button:hover{opacity:.9}
+#strip button[aria-current]{outline:2px solid white;outline-offset:3px;opacity:1}
+#strip img,#grid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#exit,main.fit header,main.fit footer,main.fit #frame:after{display:none}
+main.fit #photo{object-fit:contain;object-position:center;cursor:zoom-out}
+#exit,.close{position:absolute;top:24px;right:24px;background:#090b1099}
+main.fit #exit{display:flex}
+dialog{background:#10141b;color:white;border:none;padding:5vw;width:92vw;max-height:92dvh}
+dialog::backdrop{background:#030509dd}
+h2{font-size:clamp(36px,4vw,66px);margin:0 0 32px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+#grid button{text-align:left}
+#grid img{height:auto;aspect-ratio:1.42;margin-bottom:12px}
+#grid button:hover img{opacity:.8}
+#about{max-width:620px;padding:78px 8% 56px;padding-inline:min(7vw,60px)}
+p{font-size:17px;line-height:1.6;color:#dae0ea}
+#see{margin-top:15px;border-bottom:1px solid;padding-bottom:5px}
+@media(min-aspect-ratio:1/1){#photo.vertical{object-fit:contain;object-position:center}}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ main{--edge:5vw}
+ footer{flex-direction:column;align-items:start;gap:4.5vh;bottom:5vh}
+ .controls{width:100%;justify-content:space-between;gap:0}
+ #strip{gap:1.4vw}
+ #strip button{width:min(7vw,65px);height:min(10vw,86px)}
+ #grid{grid-template-columns:repeat(2,1fr)}
+ .name{font-size:19px;gap:8px}.name svg{width:29px;height:29px}
+ nav{gap:18px;font-size:14px}
+ #expand{padding-left:0}#expand:before{display:none}
+ header{top:2vh}
+ #photo{object-position:55% center}
+ h1{font-size:clamp(40px,11vw,74px);margin:12px 0}
+ #frame:after{background:linear-gradient(#000a,transparent 24%,transparent 44%,#000c 85%)}
+}
+@media(max-width:600px){
+ .circle{width:36px;height:36px}
+ #strip button{width:6.8vw;height:11vw}
+ #strip button[aria-current]{outline-width:1px;outline-offset:2px}
+ .camera{font-size:12px;gap:7px}
+ .count{font-size:12px}
+ nav{gap:4vw}#browse{gap:5px}
+ .close{top:16px;right:16px}
+}
+@media(max-width:370px){#browse svg{display:none}#strip button{width:6.2vw}}
+@media(max-height:530px) and (orientation:landscape){
+ footer{flex-direction:row;align-items:end}
+ .controls{width:50%}#strip{gap:.6vw}#strip button{width:3.6vw;height:5vw}
+ h1{font-size:36px}.camera{font-size:11px}
+}
+

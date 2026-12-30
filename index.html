@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joydip Majumdar Borno — Photography</title>
+<meta name="description" content="Eight photographs by Joydip Majumdar Borno, from sunlit flower buds to a single lamp after dark. Shot on the Fujifilm X-T50.">
+<meta property="og:image" content="https://borno18.github.io/xt50/images/1.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<main>
+<button id="frame" aria-label="View full photograph">
+<img id="photo" src="images/1.webp" alt="Red flower buds in sunlight against deep blue shade" fetchpriority="high">
+</button>
+<header>
+<a href="./" class="name">
+<svg viewBox="0 0 40 40" aria-hidden="true"><defs><path id="blade" d="M9 4.6A19 19 0 0 1 26.8 2.25L20.3 13H13.9Z"/></defs>
+<g fill="currentColor" stroke="none"><use href="#blade"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></g></svg>
+Joydip Borno</a>
+<nav>
+<button id="browse"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M2 2h6.5v6.5H2zm9.5 0H18v6.5h-6.5zM2 11.5h6.5V18H2zm9.5 0H18V18h-6.5z"/></svg>Index</button>
+<button id="bio">About</button>
+<button id="expand" aria-label="View full photograph"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</nav>
+</header>
+<footer>
+<section aria-live="polite">
+<div class="count"><span id="number">01</span><i></i>08</div>
+<h1 id="title">Scarlet Buds</h1>
+<div class="camera"><svg viewBox="0 0 24 24"><path d="M2 8Q2 6 4 6H7L9 3H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18Z"/><circle cx="12" cy="13" r="4"/></svg>Fujifilm X-T50<span id="settings"></span></div>
+</section>
+<div class="controls">
+<button class="circle" id="prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+<div id="strip"></div>
+<button class="circle" id="next" aria-label="Next photograph"><svg viewBox="0 0 24 24"><path d="M3 12H21m-8-8 8 8-8 8"/></svg></button>
+</div>
+</footer>
+<button class="circle" id="exit" aria-label="Close full photograph">×</button>
+</main>
+<dialog id="catalog" aria-labelledby="indexTitle">
+<button class="circle close" aria-label="Close index">×</button>
+<h2 id="indexTitle">Photo index</h2><div id="grid"></div>
+</dialog>
+<dialog id="about" aria-labelledby="author">
+<button class="circle close" aria-label="Close about">×</button>
+<h2 id="author">Joydip Majumdar Borno</h2>
+<p>In Scarlet Buds, sunlight catches the tips of the flowers while the background falls into deep blue. By the last frame, a garden lamp is the only light left.</p>
+<p>I took these eight photographs with a Fujifilm X-T50.</p>
+<button id="see">Browse photographs ↗</button>
+</dialog>
+</body>
+</html>
+
