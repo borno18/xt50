@@ -1,11 +1,15 @@
-import {createHash, randomUUID, timingSafeEqual} from 'node:crypto';
+import {scrypt, randomUUID, timingSafeEqual} from 'node:crypto';
+import {promisify} from 'node:util';
 import {list, put, del} from '@vercel/blob';
 
-function authorized(req) {
-  const expected = Buffer.from(process.env.ADMIN_KEY_HASH || '', 'hex');
-  const key = (req.headers.authorization || '').replace(/^Bearer /, '');
-  const actual = createHash('sha256').update(key).digest();
-  return key && expected.length === actual.length && timingSafeEqual(expected, actual);
+const derive = promisify(scrypt);
+async function authorized(req) {
+  const [salt, hash] = (process.env.ADMIN_KEY_HASH || '').split(':');
+  const key = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
+  if (!key || !salt || !hash) return false;
+  const actual = await derive(key, salt, 32, {N:32768, maxmem:67108864});
+  const expected = Buffer.from(hash, 'hex');
+  return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
 const pattern = /^photos\/(\d{13}-[a-f0-9-]{36})_([A-Za-z0-9_-]+)\.(webp|jpg)$/;
@@ -33,7 +37,7 @@ export default async function handler(req,res) {
       if (!req.headers.authorization) res.setHeader('Vercel-CDN-Cache-Control','max-age=15');
       return res.json(await library());
     }
-    if (!authorized(req)) return res.status(401).json({error:'Check your admin key.'});
+    if (!(await authorized(req))) return res.status(401).json({error:'Check your password.'});
     const body = req.body || {};
     if (req.method === 'POST' && body.action === 'login') return res.json({ok:true});
     if (req.method === 'DELETE') {
