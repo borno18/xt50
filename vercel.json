@@ -1,8 +1,35 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "framesbyborno.vercel.app"
+        }
+      ],
+      "destination": "https://bornoarchive.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/",
+      "has": [
+        {
+          "type": "host",
+          "value": "framesbyborno.vercel.app"
+        }
+      ],
+      "destination": "https://bornoarchive.vercel.app/admin/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
-      "has": [{"type":"host","value":"framesbyborno.vercel.app"}],
+      "has": [
+        {
+          "type": "host",
+          "value": "framesbyborno.vercel.app"
+        }
+      ],
       "destination": "https://bornoarchive.vercel.app/:path*",
       "permanent": false
     }
