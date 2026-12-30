@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photo studio | Frames by Borno</title>
+<link rel="stylesheet" href="/admin/studio.css">
+<script defer src="/admin/studio.js"></script>
+<header><strong>Frames by Borno</strong><a href="/">View portfolio ↗</a><button hidden id="logout">Sign out</button></header>
+<main>
+<form id="login">
+<img src="/images/1.webp" alt="Scarlet Buds">
+<div><h1>Photo studio</h1>
+<p>Sign in to publish and manage your photographs.</p>
+<label>Admin key<input id="key" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button></div></form>
+<p role="status" id="status"></p>
+<section hidden id="studio">
+<h1>Photo studio</h1>
+<form id="publish">
+<label id="drop">Choose photos or drag them here
+<small>JPEG, PNG or WebP</small>
+<input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"></label>
+<div id="queue"></div>
+<fieldset hidden id="confirm">
+<label><input type="checkbox" required id="free"> I checked every photo, including reflections and backgrounds. No people are visible.</label>
+<button>Publish photos</button>
+</fieldset>
+</form>
+<h2>Published uploads</h2>
+<p>The original eight photographs stay in the portfolio. New uploads appear after them.</p>
+<div id="library"></div>
+</section>
+</main>
+</html>

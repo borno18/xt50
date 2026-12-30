@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#0a1019;color:#f9fafc;font:16px/1.5 Arial,sans-serif}
+header,main{width:min(1060px,90vw);margin:auto}
+header{display:flex;align-items:center;gap:20px;border-bottom:1px solid #ffffff26;padding:26px 0}
+strong{font-size:20px;letter-spacing:-.7px}
+a{color:inherit;text-decoration:none;margin-left:auto}
+h1,h2{font:normal clamp(40px,5vw,70px)/1 Georgia,serif;letter-spacing:-.05em;margin:0 0 20px}
+h2{font-size:36px;margin-top:55px}
+p,small{color:#b5c1d1}
+main{padding:6vh 0}
+#login{display:grid;grid-template-columns:1fr 1fr;background:#121d2c;border-radius:16px;overflow:hidden}
+#login img{width:100%;height:100%;object-fit:cover}
+#login div{padding:clamp(24px,5vw,78px)}
+input,button{font:inherit;color:inherit;border:1px solid #ffffff47;background:transparent;border-radius:7px;padding:11px 15px}
+input:not([type=checkbox]){width:100%;margin:6px 0 18px;display:block;min-width:0}
+button,#drop{cursor:pointer}
+button:hover,#drop:hover,#drop.over{background:#304360;color:white}
+form button{background:#e4eeff;color:#101928;border:none;font-weight:bold}
+#login button{width:100%}
+#drop{display:block;position:relative;border:1px dashed #7692b6;background:#152336;border-radius:12px;padding:38px 15px;text-align:center;font-size:21px}
+#drop small{display:block;font-size:14px}
+#drop:focus-within{outline:2px solid white}
+#files{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+article{display:flex;align-items:center;gap:22px;padding:24px 0;border-bottom:1px solid #ffffff30;overflow-wrap:anywhere}
+article img{object-fit:contain;width:30%;max-height:200px}
+article div{flex:1;min-width:0}
+fieldset{padding:20px 0;display:grid;gap:18px;border:none}
+#status:not(:empty){position:sticky;top:10px;background:#263956;color:white;padding:12px 20px;border-radius:8px;z-index:2}
+@media(max-width:720px){
+#login{display:block}#login img{height:24vh}header{font-size:13px;gap:12px}strong{font-size:16px}article{flex-wrap:wrap;gap:12px}article img{width:100%}article button,header button{padding:8px}#queue article div{flex-basis:100%}
+}

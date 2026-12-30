@@ -79,3 +79,7 @@ p{font-size:17px;line-height:1.6;color:#dae0ea}
  h1{font-size:36px}.camera{font-size:11px}
 }
 
+#strip{overflow-x:auto;scrollbar-width:none;padding:6px;margin:-6px;max-width:37vw}
+#strip button{flex:none;scroll-margin:6px}
+@media(max-width:900px),(max-aspect-ratio:1/1){#strip{max-width:calc(100% - 90px)}}
+@media(max-height:530px) and (orientation:landscape){#strip{max-width:calc(100% - 102px)}}

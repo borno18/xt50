@@ -18,23 +18,26 @@ function show(index) {
   current = (index + photos.length) % photos.length;
   const [title, alt, settings, vertical] = photos[current];
   const photo = get('photo');
-  photo.src = 'images/' + (current + 1) + '.webp';
+  photo.src = photos[current][4] || 'images/' + (current + 1) + '.webp';
   photo.alt = alt;
   photo.classList.toggle('vertical', !!vertical);
   get('title').textContent = title;
   get('settings').textContent = settings;
+  get('settings').hidden = !settings;
+  document.querySelector('.camera').firstChild.nextSibling.textContent = current < 8 ? 'Fujifilm X-T50' : 'Frames by Borno';
   get('number').textContent = String(current + 1).padStart(2, '0');
   strip.querySelector('[aria-current]')?.removeAttribute('aria-current');
   strip.children[current].setAttribute('aria-current', 'true');
+  strip.children[current].scrollIntoView({block:'nearest',inline:'nearest'});
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     photo.animate([{opacity:.55},{opacity:1}], {duration:320});
   }
 }
-photos.forEach(([title], index) => {
+function addTile([title,,,,,small], index) {
   const thumb = document.createElement('button');
   thumb.setAttribute('aria-label', title);
   const image = new Image();
-  image.src = 'images/' + (index + 1) + '-small.webp';
+  image.src = small || 'images/' + (index + 1) + '-small.webp';
   image.alt = '';
   thumb.append(image);
   strip.append(thumb);
@@ -43,7 +46,16 @@ photos.forEach(([title], index) => {
   tile.append(title);
   tile.onclick = () => { catalog.close(); show(index); };
   get('grid').append(tile);
-});
+}
+photos.forEach(addTile);
+fetch('/api/photos').then(response=>response.json()).then(rows=>{
+  for (const row of rows) {
+    const photo = [row.title,row.title,row.settings,row.vertical,row.url,row.thumb];
+    addTile(photo, photos.length);
+    photos.push(photo);
+  }
+  get('total').textContent = String(photos.length).padStart(2,'0');
+}).catch(()=>console.warn('Showing the original collection.'));
 function toggleView() {
   const fit = main.classList.toggle('fit');
   get('frame').setAttribute('aria-label', fit ? 'Return to gallery' : 'View full photograph');
